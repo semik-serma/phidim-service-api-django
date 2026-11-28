@@ -60,7 +60,7 @@ class ChatConsumer(AsyncJsonWebsocketConsumer):
             "type": "chat.history",
             "messages": messages
         })
-
+        # in debug
     # ------------------------------
     # Booking authorization
     # ------------------------------

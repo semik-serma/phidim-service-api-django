@@ -36,6 +36,7 @@ def get_user_from_token(token):
 
 class JWTAuthMiddleware:
 
+    
     def __init__(self, app):
         self.app = app
 

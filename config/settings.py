@@ -27,14 +27,14 @@ SECRET_KEY = 'django-insecure-#u99-=@$m_9iy8=@vq&uj6f_2v+&&3d@p57dz@4(#h&m84iglb
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    'cp186v31-3000.inc1.devtunnels.ms',
+    'cp186v31-8000.inc1.devtunnels.ms/',
     'localhost',
     '127.0.0.1',
-    'amplifier-mongoose-greasily.ngrok-free.dev'
+    'amplifier-mongoose-greasily.ngrok-free.dev',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://cp186v31-3000.inc1.devtunnels.ms',
+    'https://cp186v31-8000.inc1.devtunnels.ms',
     'https://amplifier-mongoose-greasily.ngrok-free.dev'
 ]
 
@@ -227,7 +227,9 @@ CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
 
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",  # Your local frontend server (React, Vue, etc.)
+    "http://localhost:3000", 
+    "http://localhost:62486"
+      # Your local frontend server (React, Vue, etc.)
      # Your production frontend domain
 ]
 ROTATE_REFRESH_TOKENS = True
