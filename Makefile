@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help start-server stop-server django redis worker beat
+.PHONY: help start-server stop-server django worker beat
 
 help:
 	@echo ""
@@ -11,7 +11,6 @@ help:
 	@echo "  make stop-server    Stop all development services"
 	@echo ""
 	@echo "  make django         Start Django development server"
-	@echo "  make redis          Start Redis"
 	@echo "  make worker         Start Celery worker"
 	@echo "  make beat           Start Celery Beat"
 	@echo ""
@@ -36,9 +35,6 @@ start-server:
 
 django:
 	@source venv/bin/activate && python manage.py runserver
-
-redis:
-	@source venv/bin/activate && redis-server
 
 worker:
 	@source venv/bin/activate && celery -A config worker --loglevel=info
