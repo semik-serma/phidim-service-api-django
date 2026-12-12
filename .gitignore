@@ -1,44 +1,113 @@
+# ==============================
 # Python
+# ==============================
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyo
+*.pyc
 
+# ==============================
 # Virtual Environment
+# ==============================
 venv/
-env/
 .venv/
-.ENV/
+env/
+virtualenv/
+ENV/
 
+# ==============================
+# Environment Variables & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==============================
 # Django
-*.log
+# ==============================
 db.sqlite3
 db.sqlite3-journal
+db.sqlite3-wal
+db.sqlite3-shm
+local_settings.py
+staticfiles/
 media/
 
-# Environment variables
-.env
+# ==============================
+# Logs
+# ==============================
+*.log
+*.log.*
+logs/
+django.log
+debug.log
+stderr.log
+stdout.log
+error.log
+access.log
+celery.log
+celerybeat.log
+passenger.log
 
-# Static files
-staticfiles/
-static_root/
+# ==============================
+# Celery
+# ==============================
+celerybeat-schedule*
+celerybeat.pid
+celery.pid
+*.pid
 
-# IDEs
-.vscode/
-.idea/
+# ==============================
+# cPanel / Passenger
+# ==============================
+tmp/
+.python-version
+ passenger_wsgi.pyc
+.pip/
+.cache/
+.htpasswds/
+.well-known/
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Python tools
+# ==============================
+# Testing & Coverage
+# ==============================
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
 .mypy_cache/
 .ruff_cache/
-.coverage
-htmlcov/
 
-# Build files
+# ==============================
+# IDE & Editors
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Build & Distribution
+# ==============================
 build/
 dist/
 *.egg-info/
-TODO
+.eggs/
+
+# ==============================
+# Temporary Files
+# ==============================
+*.tmp
+*.bak
+*.backup
