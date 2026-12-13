@@ -6,6 +6,8 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
+from .models import Article, Comment
+
 
 class CurrentUserTests(APITestCase):
     @classmethod
@@ -86,3 +88,54 @@ class CurrentUserTests(APITestCase):
         self.assertEqual(get_user_model().objects.count(), count)
         self.user.refresh_from_db()
         self.assertEqual(self.user.role, 'c')
+
+
+class CommentTests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = get_user_model().objects.create_user(
+            email='commenter@example.com',
+            first_name='Comment',
+            last_name='Author',
+        )
+        cls.other_user = get_user_model().objects.create_user(
+            email='other-commenter@example.com',
+            first_name='Other',
+            last_name='Author',
+        )
+        cls.article = Article.objects.create(
+            title='Test article',
+            content='Article content',
+            image='articles/test.png',
+        )
+
+    def setUp(self):
+        self.url = reverse('comment-list')
+        token = AccessToken.for_user(self.user)
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
+
+    def test_comment_uses_authenticated_user_without_user_id(self):
+        response = self.client.post(
+            self.url,
+            {'article': self.article.pk, 'text': 'A comment'},
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        comment = Comment.objects.get()
+        self.assertEqual(comment.user, self.user)
+        self.assertEqual(response.data['user'], self.user.pk)
+
+    def test_comment_ignores_submitted_user_id(self):
+        response = self.client.post(
+            self.url,
+            {
+                'article': self.article.pk,
+                'text': 'A comment',
+                'user': self.other_user.pk,
+            },
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Comment.objects.get().user, self.user)
