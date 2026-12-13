@@ -6,7 +6,7 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
-from .models import Article, Comment
+from .models import Article, Comment, Profile, Reply
 
 
 class CurrentUserTests(APITestCase):
@@ -166,3 +166,59 @@ class CommentTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(Comment.objects.get().user, self.user)
+
+
+class ReplyTests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = get_user_model().objects.create_user(
+            email='reply-user@example.com',
+            first_name='Reply',
+            last_name='Author',
+        )
+        cls.article = Article.objects.create(
+            title='Test article',
+            content='Article content',
+            image='articles/test.png',
+        )
+        cls.comment = Comment.objects.create(
+            user=cls.user,
+            article=cls.article,
+            text='A comment',
+        )
+        Profile.objects.create(
+            user=cls.user,
+            address='Test address',
+            phone_number='1234567890',
+        )
+        cls.reply = Reply.objects.create(
+            article=cls.article,
+            user=cls.user,
+            comment=cls.comment,
+            reply='A reply',
+        )
+
+    def setUp(self):
+        self.url = reverse('reply-list')
+
+    def test_replies_can_be_read_without_authentication(self):
+        list_response = self.client.get(self.url)
+        detail_response = self.client.get(
+            reverse('reply-detail', args=[self.reply.pk])
+        )
+
+        self.assertEqual(list_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(detail_response.status_code, status.HTTP_200_OK)
+
+    def test_reply_creation_requires_authentication(self):
+        response = self.client.post(
+            self.url,
+            {
+                'article': self.article.pk,
+                'comment': self.comment.pk,
+                'reply': 'Another reply',
+            },
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
