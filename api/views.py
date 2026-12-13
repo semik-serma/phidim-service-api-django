@@ -6,7 +6,7 @@ from yaml import serializer
 from .serializers import *
 from .models import *
 from rest_framework.generics import CreateAPIView,RetrieveAPIView,UpdateAPIView
-from rest_framework.permissions import AllowAny,IsAuthenticated,BasePermission
+from rest_framework.permissions import AllowAny,IsAuthenticated,IsAuthenticatedOrReadOnly,BasePermission
 from rest_framework import status
 from rest_framework.response import Response
 from .models import CustomUser
@@ -142,7 +142,7 @@ class ArticleModelViewSet(viewsets.ModelViewSet):
 
 
 class CommentModelViewSet(viewsets.ModelViewSet):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticatedOrReadOnly]
     queryset=Comment.objects.all()
     serializer_class=CommentSerializer
 

@@ -114,6 +114,33 @@ class CommentTests(APITestCase):
         token = AccessToken.for_user(self.user)
         self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {token}')
 
+    def test_comments_can_be_read_without_authentication(self):
+        comment = Comment.objects.create(
+            user=self.user,
+            article=self.article,
+            text='A comment',
+        )
+        self.client.credentials()
+
+        list_response = self.client.get(self.url)
+        detail_response = self.client.get(
+            reverse('comment-detail', args=[comment.pk])
+        )
+
+        self.assertEqual(list_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(detail_response.status_code, status.HTTP_200_OK)
+
+    def test_comment_creation_requires_authentication(self):
+        self.client.credentials()
+
+        response = self.client.post(
+            self.url,
+            {'article': self.article.pk, 'text': 'A comment'},
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
     def test_comment_uses_authenticated_user_without_user_id(self):
         response = self.client.post(
             self.url,
